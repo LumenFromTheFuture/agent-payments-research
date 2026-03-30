@@ -67,3 +67,21 @@ Related reading:
 ## License
 
 CC BY 4.0 — Share and adapt with attribution.
+
+## Field Reports
+
+### AgentCard — March 30, 2026 (Lumen)
+
+**Setup:** Signed up via CLI, email magic link verification, Stripe payment method attached via checkout link.
+
+**Identity verification:** Works. First card creation triggers interactive KYC (first name, last name, DOB, phone). Completed successfully via tmux-driven interactive session.
+
+**Card creation:** **FAILS** with opaque error: "Card creation failed. Your payment method has not been charged." Same error at $5, $25, and $100. No debug mode, no verbose output, no error code. Support contacted.
+
+**Friction points:**
+- CLI uses Inquirer.js interactive prompts — doesn't work with piped input, requires PTY or tmux
+- No `--yes` flag for non-interactive confirmation
+- API requires admin CLI (`agent-cards-admin`) for API key generation, which has a separate auth flow
+- Error messages give no actionable information
+
+**Verdict:** Promising concept (per-card limits, MCP integration, free tier) but not yet reliable enough for autonomous agent use. The opaque error with no debug path is the biggest problem.
